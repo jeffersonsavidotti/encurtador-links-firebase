@@ -11,11 +11,13 @@ import {
 } from 'lucide-react';
 import { db } from '../firebase';
 import FloatingLinks from './FloatingLinks';
+import { useLanguage, LanguageSwitcher } from '../LanguageContext';
 
 export default function RedirectPage() {
   const { shortCode } = useParams();
   const navigate = useNavigate();
   const [status, setStatus] = useState('loading'); // 'loading' | 'notfound'
+  const { t } = useLanguage();
 
   useEffect(() => {
     const resolve = async () => {
@@ -53,12 +55,15 @@ export default function RedirectPage() {
   return (
     <>
       <FloatingLinks />
+      <div style={{ position: 'fixed', top: '1.5rem', right: '1.5rem', zIndex: 1000 }}>
+        <LanguageSwitcher />
+      </div>
       <div className="redirect-page">
         <div className="redirect-card">
           <div className="redirect-logo">
             <LinkIcon size={48} style={{ color: '#a855f7' }} />
           </div>
-          <div className="redirect-title">Encurta.link</div>
+          <div className="redirect-title">{t.siteName}</div>
 
           {status === 'loading' ? (
             <>
@@ -67,26 +72,30 @@ export default function RedirectPage() {
                 <span className="neon-dot" />
                 <span className="neon-dot" />
               </div>
-              <p className="redirect-sub">Redirecionando para o destino...</p>
+              <p className="redirect-sub">{t.redirecting}</p>
             </>
           ) : (
             <>
               <div style={{ margin: '1rem 0', color: '#f87171' }}>
                 <ShieldAlert size={48} />
               </div>
-              <p className="redirect-sub">Link não encontrado ou expirado.</p>
+              <p className="redirect-sub">{t.linkNotFound}</p>
               <button
                 className="btn-primary"
                 style={{ marginTop: '1.5rem', gap: '8px' }}
                 onClick={() => navigate('/')}
               >
                 <Home size={18} />
-                Voltar ao início
+                {t.backToHome}
               </button>
             </>
           )}
         </div>
       </div>
+      <footer className="dashboard-footer" style={{ borderTop: 'none', background: 'transparent' }}>
+        <div>&copy; {new Date().getFullYear()} Systotti. {t.allRightsReserved}</div>
+        <div className="footer-credits">{t.developedBy} Jefferson Savidotti</div>
+      </footer>
     </>
   );
 }

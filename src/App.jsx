@@ -6,8 +6,11 @@ import Dashboard from './components/Dashboard';
 
 import { Link as LinkIcon } from 'lucide-react';
 
+import { LanguageProvider, useLanguage } from './LanguageContext';
+
 // Loading Spinner shown while Firebase resolves auth state
 function LoadingScreen() {
+  const { t } = useLanguage();
   return (
     <div style={{
       minHeight: '100vh',
@@ -29,7 +32,7 @@ function LoadingScreen() {
         fontSize: '1.5rem',
         fontWeight: 800,
       }}>
-        Encurta.link
+        {t.siteName}
       </div>
       <div>
         <span className="neon-dot" />
@@ -40,7 +43,7 @@ function LoadingScreen() {
   );
 }
 
-export default function App() {
+function MainContent() {
   const [user, setUser] = useState(undefined); // undefined = loading
 
   useEffect(() => {
@@ -51,4 +54,8 @@ export default function App() {
   if (user === undefined) return <LoadingScreen />;
   if (!user) return <LoginPage />;
   return <Dashboard user={user} />;
+}
+
+export default function App() {
+  return <MainContent />;
 }

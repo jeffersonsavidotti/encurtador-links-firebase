@@ -24,7 +24,10 @@ const GoogleIcon = () => (
   </svg>
 );
 
+import { useLanguage, LanguageSwitcher } from '../LanguageContext';
+
 export default function LoginPage() {
+  const { t } = useLanguage();
   const [mode, setMode] = useState('login'); // 'login' | 'register'
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
@@ -33,17 +36,7 @@ export default function LoginPage() {
   const [error, setError] = useState('');
 
   const translateError = (code) => {
-    const map = {
-      'auth/invalid-email': 'E-mail inválido.',
-      'auth/user-not-found': 'Usuário não encontrado.',
-      'auth/wrong-password': 'Senha incorreta.',
-      'auth/email-already-in-use': 'Este e-mail já está em uso.',
-      'auth/weak-password': 'A senha deve ter no mínimo 6 caracteres.',
-      'auth/invalid-credential': 'E-mail ou senha inválidos.',
-      'auth/too-many-requests': 'Muitas tentativas. Tente novamente mais tarde.',
-      'auth/popup-closed-by-user': 'Login com Google cancelado.',
-    };
-    return map[code] || 'Ocorreu um erro. Tente novamente.';
+    return t.authErrors[code] || t.authErrors['default'];
   };
 
   const handleSubmit = async (e) => {
@@ -79,22 +72,25 @@ export default function LoginPage() {
   return (
     <>
       <FloatingLinks />
+      <div style={{ position: 'fixed', top: '1.5rem', right: '1.5rem', zIndex: 1000 }}>
+        <LanguageSwitcher />
+      </div>
       <div className="page-center">
         <div className="login-card">
           <div className="login-logo">
             <LinkIcon size={40} style={{ color: '#a855f7' }} />
           </div>
 
-          <h1 className="login-title">Encurta.link</h1>
+          <h1 className="login-title">{t.siteName}</h1>
           <p className="login-subtitle">
             {mode === 'login'
-              ? 'Entre para gerenciar seus links curtos'
-              : 'Crie sua conta e comece a encurtar'}
+              ? t.loginSubtitle
+              : t.registerSubtitle}
           </p>
 
           <form onSubmit={handleSubmit}>
             <div className="form-group">
-              <label className="form-label">E-mail</label>
+              <label className="form-label">{t.emailLabel}</label>
               <input
                 id="auth-email"
                 className="form-input"
@@ -108,7 +104,7 @@ export default function LoginPage() {
             </div>
 
             <div className="form-group">
-              <label className="form-label">Senha</label>
+              <label className="form-label">{t.passwordLabel}</label>
               <input
                 id="auth-password"
                 className="form-input"
@@ -133,11 +129,11 @@ export default function LoginPage() {
               style={{ marginTop: '0.25rem' }}
             >
               {loading ? <RefreshCw size={20} className="spin" /> : (mode === 'login' ? <Rocket size={20} /> : <Sparkles size={20} />)}
-              {loading ? 'Aguarde...' : (mode === 'login' ? 'Entrar' : 'Criar Conta')}
+              {loading ? t.waitBtn : (mode === 'login' ? t.loginBtn : t.registerBtn)}
             </button>
           </form>
 
-          <div className="divider">ou</div>
+          <div className="divider">{t.or}</div>
 
           <button
             id="btn-google-login"
@@ -147,21 +143,25 @@ export default function LoginPage() {
             type="button"
           >
             {googleLoading ? <RefreshCw size={20} className="spin" /> : <GoogleIcon />}
-            {googleLoading ? 'Aguarde...' : 'Continuar com Google'}
+            {googleLoading ? t.waitBtn : t.googleLogin}
           </button>
 
           <div className="auth-toggle">
-            {mode === 'login' ? 'Não tem uma conta?' : 'Já tem uma conta?'}
+            {mode === 'login' ? t.noAccount : t.hasAccount}
             <button
               id="btn-toggle-mode"
               onClick={() => { setMode(mode === 'login' ? 'register' : 'login'); setError(''); }}
               type="button"
             >
-              {mode === 'login' ? 'Cadastre-se' : 'Fazer login'}
+              {mode === 'login' ? t.signUp : t.signIn}
             </button>
           </div>
         </div>
       </div>
+      <footer className="dashboard-footer" style={{ borderTop: 'none', background: 'transparent' }}>
+        <div>&copy; {new Date().getFullYear()} Systotti. {t.allRightsReserved}</div>
+        <div className="footer-credits">{t.developedBy} Jefferson Savidotti</div>
+      </footer>
     </>
   );
 }
