@@ -1,16 +1,26 @@
-# React + Vite
+# Encurtador de Links — Firebase
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Aplicação web de encurtamento de links desenvolvida em contexto educacional (ProEducador), com React no front-end e Firebase/Firestore para persistência dos links.
 
-Currently, two official plugins are available:
+## Tecnologias
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+- React + Vite
+- Firebase e Cloud Firestore (`src/firebase.js`)
+- ESLint
 
-## React Compiler
+## Como executar
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+```bash
+npm install
+npm run dev
+```
 
-## Expanding the ESLint configuration
+> A configuração do Firebase deve ser definida no projeto antes do uso.
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+## Estrutura
+
+- `src/` — código da aplicação (inclui `firebase.js`)
+- `public/` — arquivos públicos
+- `index.html` — página principal
+- `vite.config.js` — configuração do Vite
+- `firestore.rules` — regras do Firestore
